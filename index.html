@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Login-Signup</title>
+</head>
+
+<body>
+    <div class="hero-section" id="main-bg">
+        <div class="languages">
+            <p class="text-card"># HTML</p>
+            <p class="text-card"># CSS</p>
+            <p class="text-card"># JS</p>
+        </div>
+        <h1 class="login-signup-text">LOGIN SIGNUP PAGE</h1>
+
+        <div class="login-bg" id="main-container">
+            <div class="login" id="login-box">
+                <div class="login-card">
+                    <form id="login-form">
+                        <h1>Sign in</h1>
+                        <input type="text" placeholder="Username">
+                        <input type="text" placeholder="Password">
+                        <button type="submit">Login</button>
+                        <a href="#">Forget your password?</a>
+                    </form>
+
+                    <form id="signup-form" style="display: none;">
+                        <h1 style="border-left: 4px solid #ff4d00;">Sign Up</h1>
+                        <input type="text" placeholder="Username">
+                        <input type="email" placeholder="Email">
+                        <input type="password" placeholder="Password">
+                        <input type="password" placeholder="Confirm Password">
+                        <button type="submit" style="background-color: #ff4d00;">Register</button>
+                    </form>
+                </div>
+                <span class="dont-have-account">
+                    <h1 id="toggle-msg">Don't have a account?</h1>
+                    <button id="toggle-btn">Sign Up</button>
+                </span>
+            </div>
+        </div>
+    </div>
+
+
+
+   <script>
+    const toggleBtn = document.getElementById('toggle-btn');
+    const loginCard = document.querySelector('.login-card');
+    const sideContent = document.querySelector('.dont-have-account');
+    const mainContainer = document.getElementById('main-container'); 
+    const loginBox = document.getElementById('login-box'); 
+    
+    const loginForm = document.getElementById('login-form');
+    const signupForm = document.getElementById('signup-form');
+    const toggleMsg = document.getElementById('toggle-msg');
+
+    toggleBtn.addEventListener('click', () => {
+        // 1. Smooth Slide
+        loginCard.classList.toggle('shift-right');
+        sideContent.classList.toggle('shift-left');
+
+        // 2. Color Change (Orange/Brown -> Purple shades)
+        mainContainer.classList.toggle('orange-bg');
+        loginBox.classList.toggle('dark-orange-bg');
+
+        // 3. Form content switch logic
+        setTimeout(() => {
+            if (loginCard.classList.contains('shift-right')) {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'flex';
+                toggleMsg.innerText = "Already have an account?";
+                toggleBtn.innerText = "Login";
+            } else {
+                loginForm.style.display = 'flex';
+                signupForm.style.display = 'none';
+                toggleMsg.innerText = "Don't have an account?";
+                toggleBtn.innerText = "Sign Up";
+            }
+        }, 500);
+    });
+</script>
+
+   
+</body>
+
+</html>
